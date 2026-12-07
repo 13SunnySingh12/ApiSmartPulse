@@ -86,7 +86,7 @@ jobs:
     defaults: { run: { working-directory: frontend } }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: "24", cache: npm, cache-dependency-path: frontend/package-lock.json }
       - run: npm ci
       - run: npx prettier --check .
@@ -121,7 +121,7 @@ jobs:
           pip install pip-audit==2.10.0
           pip-audit --disable-pip -r ai-service/requirements.txt
           pip-audit --disable-pip -r ai-service/requirements-ml.txt
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: "24" }
       - name: npm audit (production dependencies)
         run: cd frontend && npm ci && npm audit --omit=dev --audit-level=high
@@ -147,7 +147,7 @@ jobs:
         run: bash scripts/make-env.sh --ci > .env
       - run: docker compose -f docker-compose.yml -f docker-compose.ci.yml up -d --build --wait
       - run: docker compose -f docker-compose.yml -f docker-compose.ci.yml --profile tools run --rm seed python -m scripts.seed --small
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: "24", cache: npm, cache-dependency-path: frontend/package-lock.json }
       - run: cd frontend && npm ci && npx playwright install --with-deps chromium
       - name: Playwright journeys + axe scans
